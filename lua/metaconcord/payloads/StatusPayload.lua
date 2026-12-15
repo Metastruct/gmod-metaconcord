@@ -187,6 +187,7 @@ function StatusPayload:__gc()
 	hook.Remove("player_disconnect", self)
 	hook.Remove("AowlCountdown", self)
 	hook.Remove("DefconLevelChange", self)
+	hook.Remove("AFK", self)
 end
 
 return setmetatable({}, StatusPayload)
