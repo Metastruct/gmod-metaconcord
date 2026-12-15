@@ -172,6 +172,12 @@ function StatusPayload:__call(socket)
 		})
 	end)
 
+	hook.Add("AFK", self, function(ply, afk, id, len)
+		if afk then
+			self:updatePlayerStatus()
+		end
+	end)
+
 	return self
 end
 
