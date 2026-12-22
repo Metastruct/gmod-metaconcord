@@ -6,9 +6,9 @@ ChatPayload.__index = ChatPayload
 ChatPayload.super = Payload
 ChatPayload.name = "ChatPayload"
 
--- Off while Discord chat moves over to crosschat, which would show every message twice.
+-- metaconcord sends Discord chat this way only while this server isn't on crosschat (MQTT), so nothing shows up twice.
 -- Only Discord -> game: chat to Discord and all other payloads are not affected.
-local discord_chat = CreateConVar("metaconcord_discord_chat", "0", FCVAR_NONE, "Show messages from the Discord relay channel in game")
+local discord_chat = CreateConVar("metaconcord_discord_chat", "1", FCVAR_NONE, "Show messages from the Discord relay channel in game")
 
 function ChatPayload:__call(socket)
     self.super.__call(self, socket)
