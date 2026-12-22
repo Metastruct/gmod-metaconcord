@@ -6,6 +6,10 @@ ChatPayload.__index = ChatPayload
 ChatPayload.super = Payload
 ChatPayload.name = "ChatPayload"
 
+-- Off while Discord chat moves over to crosschat, which would show every message twice.
+-- Only Discord -> game: chat to Discord and all other payloads are not affected.
+local discord_chat = CreateConVar("metaconcord_discord_chat", "0", FCVAR_NONE, "Show messages from the Discord relay channel in game")
+
 function ChatPayload:__call(socket)
     self.super.__call(self, socket)
 
@@ -69,6 +73,7 @@ local function print_chat_msg(nickname, msg)
 end
 
 function ChatPayload:handle(data)
+    if not discord_chat:GetBool() then return end
     local id = data.user.id
     local username = data.user.username
     local nick = data.user.nick
