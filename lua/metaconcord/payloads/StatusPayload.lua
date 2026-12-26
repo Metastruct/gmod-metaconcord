@@ -174,7 +174,9 @@ function StatusPayload:__call(socket)
 
 	hook.Add("AFK", self, function(ply, afk, id, len)
 		if afk then
-			self:updatePlayerStatus()
+			timer.Simple(0, function()
+				self:updatePlayerStatus()
+			end)
 		end
 	end)
 
